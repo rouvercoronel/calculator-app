@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f2f7" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <main class="calculator" id="calculator">
+      <!-- Toolbar: history, scientific mode, theme -->
+      <header class="toolbar">
+        <button class="icon-btn" id="historyToggle" type="button" aria-label="Show history" title="History">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M13 3a9 9 0 1 0 8.94 10h-2.02A7 7 0 1 1 13 5v4l5-4-5-4z"/></svg>
+        </button>
+        <h1 class="toolbar__title">Calculator</h1>
+        <div class="toolbar__actions">
+          <button class="icon-btn" id="sciToggle" type="button" aria-label="Toggle scientific mode" aria-pressed="false" title="Scientific mode">ƒ(x)</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Theme">🌙</button>
+        </div>
+      </header>
+
+      <!-- Display -->
+      <section class="display">
+        <span class="display__memory" id="memoryIndicator">M</span>
+        <div class="display__expression" id="expression"></div>
+        <div class="display__result-row">
+          <div class="display__result" id="result">0</div>
+          <button class="copy-btn" id="copyBtn" type="button" aria-label="Copy result" title="Copy result">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
+        </div>
+        <span class="copy-toast" id="copyToast"></span>
+      </section>
+
+      <!-- Keypad -->
+      <section class="keypad" id="keypad">
+        <div class="row row--memory">
+          <button class="btn btn--memory" data-action="memory" data-value="mc" type="button">MC</button>
+          <button class="btn btn--memory" data-action="memory" data-value="mr" type="button">MR</button>
+          <button class="btn btn--memory" data-action="memory" data-value="m-plus" type="button">M+</button>
+          <button class="btn btn--memory" data-action="memory" data-value="m-minus" type="button">M−</button>
+        </div>
+
+        <div class="row row--sci sci-row">
+          <button class="btn btn--sci" data-action="function" data-value="sin" type="button">sin</button>
+          <button class="btn btn--sci" data-action="function" data-value="cos" type="button">cos</button>
+          <button class="btn btn--sci" data-action="function" data-value="tan" type="button">tan</button>
+          <button class="btn btn--sci" data-action="function" data-value="sqrt" type="button">√</button>
+        </div>
+        <div class="row row--sci sci-row">
+          <button class="btn btn--sci" data-action="function" data-value="square" type="button">x²</button>
+          <button class="btn btn--sci" data-action="operator" data-value="^" type="button">x<sup>y</sup></button>
+          <button class="btn btn--sci" data-action="function" data-value="log" type="button">log</button>
+          <button class="btn btn--sci" data-action="function" data-value="ln" type="button">ln</button>
+        </div>
+        <div class="row row--sci sci-row">
+          <button class="btn btn--sci" data-action="constant" data-value="pi" type="button">π</button>
+          <button class="btn btn--sci" data-action="constant" data-value="e" type="button">e</button>
+          <button class="btn btn--sci" data-action="paren" data-value="open" type="button">(</button>
+          <button class="btn btn--sci" data-action="paren" data-value="close" type="button">)</button>
+        </div>
+
+        <div class="row">
+          <button class="btn btn--function" data-action="all-clear" type="button">AC</button>
+          <button class="btn btn--function" data-action="clear" type="button">C</button>
+          <button class="btn btn--function" data-action="backspace" type="button" aria-label="Backspace">⌫</button>
+          <button class="btn btn--operator" data-action="operator" data-value="/" type="button">÷</button>
+        </div>
+        <div class="row">
+          <button class="btn btn--number" data-action="number" data-value="7" type="button">7</button>
+          <button class="btn btn--number" data-action="number" data-value="8" type="button">8</button>
+          <button class="btn btn--number" data-action="number" data-value="9" type="button">9</button>
+          <button class="btn btn--operator" data-action="operator" data-value="*" type="button">×</button>
+        </div>
+        <div class="row">
+          <button class="btn btn--number" data-action="number" data-value="4" type="button">4</button>
+          <button class="btn btn--number" data-action="number" data-value="5" type="button">5</button>
+          <button class="btn btn--number" data-action="number" data-value="6" type="button">6</button>
+          <button class="btn btn--operator" data-action="operator" data-value="-" type="button">−</button>
+        </div>
+        <div class="row">
+          <button class="btn btn--number" data-action="number" data-value="1" type="button">1</button>
+          <button class="btn btn--number" data-action="number" data-value="2" type="button">2</button>
+          <button class="btn btn--number" data-action="number" data-value="3" type="button">3</button>
+          <button class="btn btn--operator" data-action="operator" data-value="+" type="button">+</button>
+        </div>
+        <div class="row">
+          <button class="btn btn--function" data-action="sign" type="button">±</button>
+          <button class="btn btn--number" data-action="number" data-value="0" type="button">0</button>
+          <button class="btn btn--function" data-action="decimal" type="button">.</button>
+          <button class="btn btn--function" data-action="percent" type="button">%</button>
+        </div>
+        <div class="row row--equals">
+          <button class="btn btn--equals" data-action="equals" type="button">=</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- History side panel -->
+    <aside class="history-panel" id="historyPanel" aria-label="Calculation history">
+      <div class="history-panel__header">
+        <h2>History</h2>
+        <div class="history-panel__actions">
+          <button class="text-btn" id="clearHistory" type="button">Clear</button>
+          <button class="icon-btn" id="closeHistory" type="button" aria-label="Close history">✕</button>
+        </div>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
